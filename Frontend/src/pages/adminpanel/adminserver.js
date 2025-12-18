@@ -1,8 +1,7 @@
-const LOCAL_BASE = "http://localhost:3001";
-const RENDER_BASE = "https://quickbite-fooddeliveryapp.onrender.com";
-
+// Base URL for admin panel API.
+// Uses Vite env (VITE_API_URL) so it works on Vercel/Render, with localhost fallback.
 const API_BASE_URL =
-  window.location.hostname === "localhost" ? LOCAL_BASE : RENDER_BASE;
+  import.meta.env.VITE_API_URL || "http://localhost:3001";
 
 // Fetch all menu items
 export const getMenuItems = async () => {
